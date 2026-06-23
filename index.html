@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রো ব্লুটুথ কন্ট্রোলার</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--primary);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .main-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .main-btn.connected {
+            background-color: var(--danger);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .status-box {
+            margin: 20px 0;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            font-size: 14px;
+            font-weight: 500;
+            color: #cbd5e1;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .control-btn {
+            padding: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            background-color: #334155;
+            color: #f1f5f9;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .control-btn:hover:not(:disabled) {
+            background-color: #475569;
+            color: #fff;
+        }
+
+        .control-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>ব্লুটুথ কন্ট্রোল প্রো</h2>
+        <div class="subtitle">ওয়েব ব্লুটুথ রিমোট কন্ট্রোলার</div>
+        
+        <button id="connectBtn" class="main-btn">ডিভাইস স্ক্যান করুন</button>
+        
+        <div id="status" class="status-box">স্ট্যাটাস: ডিসকানেক্টেড ❌</div>
+
+        <div class="control-grid">
+            <button class="control-btn" onclick="sendCommand('VOL_UP')" disabled>🔊 ভলিউম +</button>
+            <button class="control-btn" onclick="sendCommand('VOL_DOWN')" disabled>🔉 ভলিউম -</button>
+            <button class="control-btn" onclick="sendCommand('PLAY_PAUSE')" disabled>⏯️ প্লে / পজ</button>
+            <button class="control-btn" onclick="sendCommand('NEXT')" disabled>⏭️ নেক্সট গান</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
